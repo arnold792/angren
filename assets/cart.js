@@ -22,11 +22,15 @@
       link.setAttribute('aria-label', total + (total === 1 ? ' item in shopping cart' : ' items in shopping cart'));
     });
   }
+  function canonicalName(name) {
+    return String(name || '').replace(/\\bfolding\\b/gi, '').replace(/\\s+/g, ' ').trim();
+  }
   function addItem(product, qty) {
     var cart = readCart();
-    var existing = cart.find(function (item) { return item.name === product.name; });
+    var name = canonicalName(product.name);
+    var existing = cart.find(function (item) { return canonicalName(item.name).toLowerCase() === name.toLowerCase(); });
     if (existing) existing.qty += qty;
-    else cart.push({ name: product.name, price: product.price, image: product.image || '', qty: qty });
+    else cart.push({ name: name, price: product.price, image: product.image || '', qty: qty });
     writeCart(cart);
   }
   function money(value) { return '$' + Number(value || 0).toFixed(2); }
