@@ -17,6 +17,10 @@
     document.querySelectorAll('#cart-count-badge, #header-cart-badge').forEach(function (el) {
       el.textContent = count;
     });
+    document.querySelectorAll('a[href*="ShoppingCart.html"]').forEach(function (link) {
+      var total = quantity(cart);
+      link.setAttribute('aria-label', total + (total === 1 ? ' item in shopping cart' : ' items in shopping cart'));
+    });
   }
   function addItem(product, qty) {
     var cart = readCart();
