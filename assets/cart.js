@@ -41,7 +41,7 @@
       price = match ? Number(match[0].replace(/,/g, '')) : 0;
     }
     var img = card.querySelector('img');
-    return name && price > 0 ? { name: name, price: price, image: img ? img.src : '' } : null;
+    return name && price > 0 ? { name: name, price: price, image: img && img.src && img.src.length < 200000 ? img.src : '' } : null;
   }
   function renderCart() {
     var list = document.getElementById('cart-list');
@@ -129,7 +129,7 @@
         var image = document.querySelector('main img');
         var qtyNode = document.getElementById('qty-val');
         qty = Math.max(1, Number(qtyNode ? qtyNode.textContent : 1));
-        product = heading && match ? { name: heading.textContent.trim(), price: Number(match[1].replace(/,/g, '')), image: image ? image.src : '' } : null;
+        product = heading && match ? { name: heading.textContent.trim(), price: Number(match[1].replace(/,/g, '')), image: image && image.src && image.src.length < 200000 ? image.src : '' } : null;
       } else product = productFromButton(button);
       if (product) {
         addItem(product, qty);
