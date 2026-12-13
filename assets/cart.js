@@ -36,7 +36,7 @@
       name = heading ? heading.textContent.trim() : '';
     }
     if (!price) {
-      var priceNode = card.querySelector('.tabular-nums');
+      var priceNode = card.querySelector('.text-light-primary.tabular-nums') || card.querySelector('.tabular-nums');
       var match = priceNode && priceNode.textContent.match(/[0-9]+(?:,[0-9]{3})*(?:\.[0-9]{2})?/);
       price = match ? Number(match[0].replace(/,/g, '')) : 0;
     }
@@ -144,7 +144,15 @@
     if (checkout && /Proceed to Checkout/i.test(checkout.textContent)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      window.alert('Checkout is not connected to a payment or order service yet. Your cart is saved on this device.');
+      var status = document.getElementById('checkout-status');
+      if (!status) {
+        status = document.createElement('p');
+        status.id = 'checkout-status';
+        status.setAttribute('role', 'status');
+        status.className = 'mt-3 rounded bg-light-warning-container p-3 text-body-sm text-light-on-surface';
+        checkout.insertAdjacentElement('afterend', status);
+      }
+      status.textContent = 'Checkout is not connected to a payment or order service yet. Your cart is saved on this device.';
     }
   }, true);
   document.addEventListener('DOMContentLoaded', function () {
