@@ -125,7 +125,7 @@
       if (button.id === 'add-to-cart-detail') {
         var heading = document.querySelector('main h1');
         var mainText = document.querySelector('main') ? document.querySelector('main').innerText : '';
-        var match = mainText.match(/\\$([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{2})?)/);
+        var match = mainText.match(/\$([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{2})?)/);
         var image = document.querySelector('main img');
         var qtyNode = document.getElementById('qty-val');
         qty = Math.max(1, Number(qtyNode ? qtyNode.textContent : 1));
