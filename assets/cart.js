@@ -23,7 +23,7 @@
     });
   }
   function canonicalName(name) {
-    return String(name || '').replace(/\\bfolding\\b/gi, '').replace(/\\s+/g, ' ').trim();
+    return String(name || '').replace(/\bfolding\b/gi, '').replace(/\s+/g, ' ').trim();
   }
   function addItem(product, qty) {
     var cart = readCart();
